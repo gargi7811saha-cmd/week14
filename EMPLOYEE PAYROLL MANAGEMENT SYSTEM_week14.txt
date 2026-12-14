@@ -1,0 +1,114 @@
+EMPLOYEE PAYROLL MANAGEMENT SYSTEM_____
+class Employee:
+
+    def __init__(self, emp_id, name, salary):
+        self.emp_id = emp_id
+        self.name = name
+        self.salary = salary
+
+    def display(self):
+        print("Employee ID:", self.emp_id)
+        print("Employee Name:", self.name)
+        print("Basic Salary:", self.salary)
+
+class Payroll(Employee):
+
+    def calculate_salary(self):
+        hra = self.salary * 0.20
+        net_salary = self.salary + hra
+        return net_salary
+
+def add_employee():
+
+    emp_id = input("Enter Employee ID: ")
+    name = input("Enter Employee Name: ")
+    salary = float(input("Enter Basic Salary: "))
+
+    emp = Payroll(emp_id, name, salary)
+
+    with open("employee.txt", "a") as file:
+        file.write(emp_id + "," + name + "," + str(salary) + "\n")
+
+    print("Employee Added Successfully!")
+
+def display_employee():
+
+    try:
+        with open("employee.txt", "r") as file:
+
+            print("\n Employee Details ")
+
+            for line in file:
+                data = line.strip().split(",")
+
+                emp = Payroll(data[0], data[1], float(data[2]))
+
+                emp.display()
+                print("Net Salary:", emp.calculate_salary())
+                print("----------")
+
+    except FileNotFoundError:
+        print("No Employee Records Found!")
+
+while True:
+
+    print("\nEMPLOYEE PAYROLL SYSTEM ")
+    print("1. Add Employee")
+    print("2. Display Employee")
+    print("3. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        add_employee()
+
+    elif choice == "2":
+        display_employee()
+
+    elif choice == "3":
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice!")
+
+
+Hospital Patient Record System____
+
+
+class Patient:
+    def add_patient(self):
+        name = input("Enter patient name: ")
+        age = input("Enter patient age: ")
+        disease = input("Enter disease: ")
+
+        with open("patient.txt", "a") as f:
+            f.write(name + "," + age + "," + disease + "\n")
+
+        print("Patient record saved successfully!")
+
+    def view_patients(self):
+        try:
+            with open("patient.txt", "r") as f:
+                print("\nPatient Records:")
+                print(f.read())
+        except FileNotFoundError:
+            print("No patient records found.")
+
+p = Patient()
+
+while True:
+    print("\n1. Add Patient")
+    print("2. View Patients")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        p.add_patient()
+    elif choice == "2":
+        p.view_patients()
+    elif choice == "3":
+        break
+    else:
+        print("Invalid choice!")
